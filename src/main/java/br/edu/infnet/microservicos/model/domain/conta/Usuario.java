@@ -2,6 +2,10 @@ package br.edu.infnet.microservicos.model.domain.conta;
 
 import br.edu.infnet.microservicos.model.domain.transacao.Assinatura;
 import br.edu.infnet.microservicos.model.domain.transacao.Plano;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,7 +15,10 @@ import java.util.UUID;
 
 @Getter
 @Setter
+@Entity
 public class Usuario {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private UUID id;
 	private String cpf;
 	private String nome;

@@ -1,6 +1,10 @@
 package br.edu.infnet.microservicos.model.domain.conta;
 
 import br.edu.infnet.microservicos.model.domain.transacao.Transacao;
+import jakarta.annotation.Nullable;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,7 +15,10 @@ import java.util.UUID;
 
 @Getter
 @Setter
+@Nullable
 public class Cartao {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private UUID id;
 	private String titular;
 	private String numero;
@@ -29,9 +36,9 @@ public class Cartao {
 		this.isCartaoAtivo();
 
 		Transacao transacao = new Transacao();
-		transacao.setVendedor() = vendedor;
-		transacao.setValor() = valor;
-		transacao.setDataTransacao() = LocalDateTime.now();
+		transacao.setVendedor(vendedor);
+		transacao.setValor(valor);
+		transacao.setDataTransacao(LocalDateTime.now());
 
 		var ultimasTransacao = this.transacoes.Where(x => x.dataTransacao >= LocalDateTime.now().plusMinutes(TEMPO_INTERVALO_DE_TRANSACAO));
 
