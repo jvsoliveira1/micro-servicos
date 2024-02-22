@@ -18,10 +18,10 @@ public class BusinessException extends Exception {
 		this.errors.add(validation);
 	}
 
-	public void AddErrors(BusinessValidation validation) {
+	public void AddError(BusinessValidation validation) {
 		this.errors.add(validation);
 	}
-	public void ValidateAndThrow() {
+	public void ValidateAndThrow() throws BusinessException {
 		if (errors.stream().count() > 0)
 			throw this;
 	}

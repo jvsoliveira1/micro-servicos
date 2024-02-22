@@ -7,6 +7,7 @@ import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.UUID;
 
@@ -18,5 +19,5 @@ public class Assinatura {
 	private UUID id;
 	private Plano plano;
 	private boolean ativo;
-	private Date data;
+	private LocalDate data;
 }

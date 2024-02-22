@@ -1,8 +1,12 @@
 package br.edu.infnet.microservicos.model.repository.conta;
 
+import br.edu.infnet.microservicos.model.domain.conta.Usuario;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
-public class UsuarioRepository {
+public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
 
 }

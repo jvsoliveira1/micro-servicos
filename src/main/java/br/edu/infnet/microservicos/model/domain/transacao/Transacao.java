@@ -16,8 +16,7 @@ public class Transacao {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private UUID id;
-	private Date data;
 	private double valor;
 	private String vendedor;
-	private LocalDateTime dataTransacao;
+	private LocalDateTime data;
 }

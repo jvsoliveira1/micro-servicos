@@ -1,8 +1,7 @@
 package br.edu.infnet.microservicos.model.domain.streaming;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,10 +10,16 @@ import java.util.UUID;
 
 @Getter
 @Setter
+@Entity
+@Data
 public class Banda {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private UUID id;
+	@Column
 	private String nome;
+	@Column
+	private String descricao;
+	@Column
 	private List<Album> albums;
 }
