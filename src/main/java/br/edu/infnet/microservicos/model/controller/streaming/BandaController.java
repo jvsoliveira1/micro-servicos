@@ -15,27 +15,24 @@ import java.util.UUID;
 @RequestMapping("/banda")
 public class BandaController {
 	@Autowired
-	private BandaService bandaService;
+	private BandaService service;
 
 	@GetMapping
 	public ResponseEntity<List<Banda>> getTodasBandas() {
-		List<Banda> banda = this.bandaService.getTodasBandas();
+		List<Banda> banda = this.service.getTodasBandas();
 		return new ResponseEntity<>(banda, HttpStatus.OK);
 	}
 
 	@GetMapping("{id}")
 	public ResponseEntity<Banda> get(@PathVariable("id")UUID id) {
-		Banda banda = this.bandaService.getBanda(id);
-
-		if (banda == null) {
-			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-		}
-		return new ResponseEntity<>(banda, HttpStatus.OK);
+		return this.service.getBanda(id).map(x -> {
+			return new ResponseEntity<Banda>(x, HttpStatus.OK);
+		}).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
 	}
 
 	@PostMapping
 	public ResponseEntity<Banda> criar(@RequestBody Banda banda) {
-		this.bandaService.criar(banda);
+		this.service.criar(banda);
 		return new ResponseEntity<>(banda, HttpStatus.CREATED);
 	}
 }

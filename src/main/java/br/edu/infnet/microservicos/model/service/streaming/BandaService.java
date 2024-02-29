@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -16,8 +17,8 @@ public class BandaService {
 	public void criar(Banda banda){
 		this.repository.save(banda);
 	}
-	public Banda getBanda(UUID id) {
-		return this.repository.findById(id).get();
+	public Optional<Banda> getBanda(UUID id) {
+		return this.repository.findById(id);
 	}
 	public List<Banda> getTodasBandas() {
 		return this.repository.findAll();

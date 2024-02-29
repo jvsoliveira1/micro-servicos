@@ -15,13 +15,10 @@ import java.util.UUID;
 @Data
 public class Musica {
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 	@Column
 	private String nome;
 	@Column
 	public int duracao;
-	@JsonIgnore
-	@ManyToOne
-	private Album album;
 }

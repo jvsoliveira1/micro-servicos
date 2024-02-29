@@ -16,12 +16,10 @@ import java.util.UUID;
 @Data
 public class Album {
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 	@Column
 	private String nome;
-	@JsonIgnore
-	private Banda banda;
-	@ManyToOne
+	@OneToMany(cascade = CascadeType.ALL)
 	private List<Musica> musicas;
 }

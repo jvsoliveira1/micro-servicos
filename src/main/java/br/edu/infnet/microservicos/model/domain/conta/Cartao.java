@@ -12,8 +12,11 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import static java.util.Arrays.stream;
 
 @Getter
 @Setter
@@ -29,12 +32,12 @@ public class Cartao {
 	private double saldo;
 	private double limite;
 	private LocalDate dataVencimento;
-	private List<Transacao> transacoes;
+	private List<Transacao> transacoes = new ArrayList<>();
 
 	final int TEMPO_INTERVALO_DE_TRANSACAO = -2;
 	final int VENDEDOR_TRANSACAO_REPETIDO = 1;
 
-	public void criarTransacao(String vendedor, double valor, String descricao) {
+	public void criarTransacao(String vendedor, double valor, String descricao) throws Exception {
 		CartaoException validationErrors = new CartaoException();
 
 		this.isCartaoAtivo(validationErrors);
@@ -44,14 +47,15 @@ public class Cartao {
 		transacao.setValor(valor);
 		transacao.setData(LocalDateTime.now());
 
-		var ultimasTransacao = this.transacoes.stream().filter(transacao1 -> transacao1.getData() >= LocalDateTime.now().
-			//Where(x => x.dataTransacao >= LocalDateTime.now().plusMinutes(TEMPO_INTERVALO_DE_TRANSACAO));
+		var ultimasTransacao = this.transacoes.stream().filter(transacao1 -> transacao1.getData().isAfter(LocalDateTime.now().plusMinutes(TEMPO_INTERVALO_DE_TRANSACAO)));
 
-		if(ultimasTransacao?.Count() >= 3) {
+		if(ultimasTransacao.count() >= 3) {
 			throw new Exception("Cartão utilizado muitas vezes em um período curto.");
 		}
 
-		var transacaoVendedorRepetido = ultimasTransacao.Where(x => x.getVendedor().ToUpper() == transacao.getVendedor.ToUpper() && x.valor == transacao.valor).Count() == VENDEDOR_TRANSACAO_REPETIDO;
+		//var transacaoVendedorRepetido = ultimasTransacao.Where(x => x.getVendedor().ToUpper() == transacao.getVendedor.ToUpper() && x.valor == transacao.valor).Count() == VENDEDOR_TRANSACAO_REPETIDO;
+
+		long ultimasTransacao.stream().filter(x -> x.getVendedor().toUpperCase().equals(transacao.getVendedor().toUpperCase()) && x.getValor() == transacao.getValor()).count() == VENDEDOR_TRANSACAO_REPETIDO;
 
 		//Transaccao valido
 		transacao.setId(UUID.randomUUID());
