@@ -1,6 +1,6 @@
 package br.edu.infnet.microservicos.model.controller.streaming;
 
-import br.edu.infnet.microservicos.model.domain.streaming.Musica;
+import br.edu.infnet.microservicos.model.domain.Musica;
 import br.edu.infnet.microservicos.model.service.streaming.MusicaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Random;
 import java.util.UUID;
 
 @RestController
@@ -19,8 +20,13 @@ public class MusicaController {
 	private MusicaService service;
 	@GetMapping("{id}")
 	public ResponseEntity<Musica> get(@PathVariable("id")UUID id) {
-		return this.service.getMusica(id).map(x -> {
-			return new ResponseEntity<Musica>(x, HttpStatus.OK);}).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
-		})
+		Random random = new Random();
+		int numeroAleatorio = random.nextInt(100);
+		if (numeroAleatorio % 2 == 0) {
+			return this.service.getMusica(id).map(x -> {
+				return new ResponseEntity<Musica>(x, HttpStatus.OK);
+			}).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
+		}
+		return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 }

@@ -1,6 +1,6 @@
 package br.edu.infnet.microservicos.model.service.streaming;
 
-import br.edu.infnet.microservicos.model.domain.streaming.Musica;
+import br.edu.infnet.microservicos.model.domain.Musica;
 import br.edu.infnet.microservicos.model.repository.streaming.MusicaRepositoy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

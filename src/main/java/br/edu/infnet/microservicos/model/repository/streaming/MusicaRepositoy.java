@@ -1,6 +1,6 @@
 package br.edu.infnet.microservicos.model.repository.streaming;
 
-import br.edu.infnet.microservicos.model.domain.streaming.Musica;
+import br.edu.infnet.microservicos.model.domain.Musica;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.RestController;

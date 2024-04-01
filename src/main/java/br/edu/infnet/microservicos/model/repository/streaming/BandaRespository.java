@@ -1,6 +1,6 @@
 package br.edu.infnet.microservicos.model.repository.streaming;
 
-import br.edu.infnet.microservicos.model.domain.streaming.Banda;
+import br.edu.infnet.microservicos.model.domain.Banda;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

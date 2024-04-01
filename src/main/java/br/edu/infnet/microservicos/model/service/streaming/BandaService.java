@@ -1,6 +1,6 @@
 package br.edu.infnet.microservicos.model.service.streaming;
 
-import br.edu.infnet.microservicos.model.domain.streaming.Banda;
+import br.edu.infnet.microservicos.model.domain.Banda;
 import br.edu.infnet.microservicos.model.repository.streaming.BandaRespository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

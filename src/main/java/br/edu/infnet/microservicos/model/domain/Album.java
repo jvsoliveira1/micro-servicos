@@ -1,25 +1,19 @@
-package br.edu.infnet.microservicos.model.domain.streaming;
+package br.edu.infnet.microservicos.model.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 import java.util.UUID;
 
-@Getter
-@Setter
-@Entity
 @Data
-public class Banda {
+@Entity
+public class Album {
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 	@Column
 	private String nome;
-	@Column
-	private String descricao;
 	@OneToMany(cascade = CascadeType.ALL)
-	private List<Album> albums;
+	private List<Musica> musicas;
 }
