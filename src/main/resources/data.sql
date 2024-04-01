@@ -1,1 +1,0 @@
-INSERT INTO Usuario (id, cpf, nome, senha, cartoes, playlist, assinaturas) VALUES (1, 'cpf', 'nome', 'senha', NULL, NULL, NULL);
